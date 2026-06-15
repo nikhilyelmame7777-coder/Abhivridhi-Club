@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhivridhi Club</title>
+    <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+header{
+    width:100%;
+    padding:30px 0;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0f172a);
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.college-name{
+    font-size:3rem;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    letter-spacing:4px;
+    font-weight:700;
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+    animation:fadeIn 1.5s ease;
+}
+
+.club-name{
+    margin-top:15px;
+    font-size:1.79rem;
+    color:#FFD700;
+    text-transform:uppercase;
+    position:relative;
+    display:inline-block;
+    animation:fadeIn 2s ease;
+}
+
+.club-name::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:3px;
+    background:#FFD700;
+    border-radius:10px;
+    transform:scaleX(0);
+    animation:lineAnimation 2s forwards;
+}
+
+@keyframes lineAnimation{
+    to{
+        transform:scaleX(1);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.container{
+    width:95%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:15px;
+    
+}
+
+/* LEFT BOX */
+
+.sidebar{
+    background:rgba(5, 40, 100, 0.85);
+    border-radius:20px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    border:2px solid rgb(122, 120, 120);
+    box-shadow:
+    0 0 20px rgba(0,0,0,.4);
+    height:600px;
+    position:sticky;
+    top:10%;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:white;
+    padding:20px;
+    border-radius:12px;
+    font-size:20px;
+    transition:.4s;
+    border:2px solid rgb(11, 124, 230);
+    text-align: center;
+    font-weight: 800;
+
+}
+
+.sidebar a:hover{
+    background:#FFD700;
+    color:black;
+    transform:translateX(15px);
+}
+
+
+/* RIGHT BOX */
+
+.main-box{
+background:#142344;
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    min-height:650px;
+
+    padding:40px;
+    margin-right:0px;
+    box-shadow:
+    0 0 20px rgba(0,0,0,.4);
+}
+
+.main-box h1{
+    color:#eacb07;
+    text-align:center;
+}
+
+#slog p{
+    text-align: center;
+    margin-top:20px;
+    font-size:20px;
+    font-style: oblique;
+    line-height:35px;
+    color:#f5f6fa;
+    font-weight: 100;
+    
+}
+#bg-video {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit:cover;
+z-index:-1;
+}
+img{
+    width:100%;
+    max-width:1000px;
+    border-radius:15px;
+    border:3px solid white;
+    display:block;
+    margin:auto;
+
+}
+.slideimg{
+    display:flex;
+    width:1000px;
+    height:300px;
+    flex-wrap:no wrap;
+    overflow-x:auto;
+    text-align: center;
+    margin-left: 30px;
+    gap:10px;
+}
+.slideimg img{
+height:250px;
+width:350px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.slideimg img:hover{
+transform:scale(1.08);
+}
+h2{
+    color:rgb(243, 184, 6);
+    margin-top:10px;
+    font-size:35px
+}
+p{
+   color:white;
+   padding:6px;
+   font-size:20px;
+}
+b{
+    color:yellow;
+}
+
+
+
+h3{
+    color:#FFD700;
+}
+
+     footer{
+            background:black;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:20px;
+            font-size:20px;
+        }
+.story-card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    margin-top:20px;
+    border-radius:15px;
+    border-left:5px solid gold;
+    transition:0.4s;
+}
+
+.story-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px gold;
+}
+.stats{
+display:flex;
+justify-content:space-evenly;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.stat-box{
+background:#1e3a8a;
+padding:25px;
+border-radius:15px;
+text-align:center;
+width:220px;
+}
+.committee-box{
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    margin-top:20px;
+    border-radius:20px;
+    border-left:5px solid gold;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    transition:0.4s;
+}
+
+.committee-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px gold;
+}
+
+.committee-box h3{
+    color:#FFD700;
+    font-size:28px;
+}
+
+.committee-box p{
+    font-size:22px;
+}
+.story-input{
+    margin-top:30px;
+}
+
+.story-input textarea{
+    width:100%;
+    min-height:120px;
+    padding:15px;
+    background:#dbeafe;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    resize:none;
+}
+
+.story-input textarea:focus{
+    outline:none;
+    box-shadow:0 0 15px cyan;
+}
+#storyContainer{
+    margin-top:30px;
+}
+button{
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.4s;
+    margin-top:15px;
+}
+
+button:hover{
+    background:gold;
+    color:black;
+    transform:scale(1.05);
+    box-shadow:0 0 20px gold;
+}
+.mail-btn{
+    display:block;
+    margin:auto;
+    margin-top:30px;
+    width:250px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+<header>
+
+    <div class="title-container">
+        <h1 class="college-name">
+            VISHWAKARMA INSTITUTE OF TECHNOLOGY
+        </h1>
+
+        <h2 class="club-name">
+            ABHIVRIDHI CLUB
+        </h2>
+    </div>
+</header>
+<video autoplay loop muted playsinline id="bg-video">
+<source src="https://static.videezy.com/system/resources/previews/000/005/017/
+original/Rainbow_Flare_Nebula_4K_Motion_Background.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="home.html"> Home</a>
+
+        <a href="about.html">About</a>
+
+        <a href="Registration.html"> Registration</a>
+
+        <a href="#committee"> Committee</a>
+
+        <a href="#success-stories"> Success Stories</a>
+
+        <a href="#events">Recent Events</a>
+        <a href="contact.html"> Contact</a>
+
+    </aside>
+
+    <!-- Main Box -->
+    <main class="main-box">
+
+        <h1>Welcome to Abhivridhi Club</h1>
+        <div id="slog">
+        <p>
+            Empowering students through leadership,
+            innovation and community engagement.
+        </p>
+        </div>
+        <div div="image">
+            <img src="https://media.licdn.com/dms/image/v2/D4D3DAQFkS1nKuCLy6Q/image-scale_191_1128/image-scale_191_1128/0/1702282584127/abhivriddhi_vit_pune_cover?e=2147483647&v=beta&t=_TFIMkby_5p9_LRCQQ66pnm0_OWkojGrDGBIqGeDajg">
+        </div>
+        <div class="events">
+            <br><hr>
+            <h2 id="events">Recent events</h2>
+            <div class="slideimg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4Mw8Fhys30ddcOKoWDIW1MdEtuYlCcQN7nHrw0r_EsZnqEMuaOyiuDwba&s=10">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpIuQfDcRdWF2Wwx0bRpIjMuj3ASPmUhsezM0mDTrOGRAZe8CJvz0Z9dI&s=10">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlqAHXnKUKICpSCpO1UGwIy9wizGGU12LkPl0rrsKfXiPzm6PtiFzCrZuK&s=10">
+                <img src="https://media.licdn.com/dms/image/v2/D4D22AQExecQv02EUqQ/feedshare-shrink_800/B4DZPjdKq7GgAg-/0/1734687917575?e=2147483647&v=beta&t=mhpAnclaaat60ZCrGJXkD1USiwdk8Ku5VcznCwQ4Sqw">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQKstG86AgSdiZqSyQZoG-gUbxjo3dd0UXHYsJ7p0j-RcCeuSarsdsUPK&s=10">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVcSyMcQcW54WluWQV4XTzVAaXIreJpJY9MDKWFSKGbzIKTm-0aMCM6lU&s=10">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1y7OHzAATopN0r_yqProKk6O8kxSybq18xzH3MbLQ-HM0gr-BAknTE-I&s=10">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXz8FnjkaipyR_H5y0UDljHyG331qTrzc6R5uWjWcm8RqfE95qbwUmKxDb&s=10">
+                <img src="https://i.ytimg.com/vi/S934tzmQv0Q/hqdefault.jpg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrehDrHJBts8lOcoeLVVfpNdIOCVU7zR1YFsFFkgMTcbam6LUmHosna2on&s=10">
+
+            </div>
+        </div>
+<br><hr>
+<section id="success-stories">
+    <h2>Success Stories</h2>
+
+    <div class="story-card">
+        <h3>EDGE'24</h3>
+        <p>
+            Abhivriddhi successfully organized EDGE'24, helping students
+            enhance their professional skills and industry readiness.
+        </p>
+    </div>
+
+    <div class="story-card">
+        <h3>Engineering Unplugged</h3>
+        <p>
+            The event provided students with valuable insights from experts
+            and encouraged innovation and creative thinking.
+        </p>
+    </div>
+
+    <div class="story-card">
+        <h3>EATON Changing Gears 7.0</h3>
+        <p>
+            Through collaboration with industry professionals, students
+            gained practical knowledge and exposure to real-world challenges.
+        </p>
+    </div>
+
+    <div class="story-card">
+        <h3>LinkedIn and Resume Building Session</h3>
+        <p>
+            Hundreds of students benefited from guidance on resume writing
+            and building a professional online presence.
+        </p>
+    </div>
+</section>
+<br>
+
+<div class="story-input">
+
+<h3>Add New Success Story</h3>
+
+<textarea id="newStory"
+placeholder="Enter new success story">
+</textarea>
+
+<br><br>
+
+<button onclick="addStory()">
+Add Story
+</button>
+
+
+
+<div id="storyContainer"></div>
+<hr><br>
+<br>
+
+<button class="mail-btn"
+onclick="sendMail()">
+
+Email Success Stories
+
+</button>
+<h2>Club Statistics</h2>
+
+<div class="stats">
+
+<div class="stat-box">
+<h1>50+</h1>
+<p>Events Conducted</p>
+</div>
+
+<div class="stat-box">
+<h1>1000+</h1>
+<p>Students Benefitted</p>
+</div>
+
+<div class="stat-box">
+<h1>20+</h1>
+<p>Industry Experts</p>
+</div>
+<hr><br>
+
+<div class="committee-box">
+    <h3>President</h3>
+    <p id="president">Apoorva Kulkarni</p>
+
+    <button onclick="updateCommittee()">
+        Update Committee
+    </button>
+</div>
+</div>
+    </main>
+</div>
+    <footer>
+        <p>© Abhivriddhi Club | VIT Pune</p>
+       
+    </footer>
+<script>
+
+// OOP Concept
+
+class Club{
+
+constructor(name,president){
+
+this.name=name;
+this.president=president;
+
+}
+
+showDetails(){
+
+return this.name+" Club";
+
+}
+
+}
+
+let abhivriddhi =
+new Club("Abhivriddhi","Apoorva Kulkarni");
+
+
+// Update Committee
+
+function updateCommittee(){
+
+document.getElementById("president")
+.innerHTML="New President Updated";
+
+alert("Committee Updated");
+
+}
+
+
+// Add Success Story
+
+function addStory(){
+
+let story =
+document.getElementById("newStory").value;
+
+if(story==""){
+
+alert("Enter a story");
+
+return;
+
+}
+
+document.getElementById("storyContainer")
+.innerHTML +=
+
+"<div class='story-card'><p>"+story+"</p></div>";
+
+}
+
+
+// Email Stories
+
+function sendMail(){
+
+alert("Success Stories emailed to all VIT students");
+
+}
+
+</script>
+</body>
+</html>

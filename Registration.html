@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+     background:#0f172a;
+    font-family:Arial, Helvetica, sans-serif;
+}
+        h1{
+            text-align:center;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#0f172a);
+            font-size:60px;
+            color:bisque;
+            padding:20px;
+        }
+        header{
+            margin-bottom:4px;
+        }
+main{
+    padding:40px;
+    display:flex;
+    justify-content: center;
+}
+p,h3{
+     margin-top:18px;
+    margin-bottom:8px;
+}
+input[type=text],
+input[type=email],
+input[type=number],
+input[type=tel],
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#dbeafe;
+    font-size:16px;
+}
+textarea{
+    resize:none;
+}
+input[type=radio],
+input[type=checkbox]{
+    margin-right:8px;
+    margin-top:10px;
+}
+form{
+    width:700px;
+    color:white;
+    padding:30px;
+    background:#455b98;
+    border-radius:15px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.4);
+}
+input:placeholder-shown{
+background:rgb(22, 130, 152);
+height:30px;
+width:60%;
+border-radius:10px;
+}
+button{
+    background:rgb(7, 7, 56);
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+
+}
+button:hover{
+    background:#2563eb;
+     transform:scale(1.05);
+}
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    box-shadow:0px 0px 10px cyan;
+}
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+    </style>
+</head>
+<body>
+    <header>
+    <h1>Registration Form</h1>
+    </header>
+    <main>
+    <div class="box">
+    <form>
+        <p>Name</p>
+        <input type="text" placeholder="Please enter name.." required id="name">
+        <p>Branch</p>
+        <select value="branch" id="branch">
+            <option value="AIML">Artificial Intelligence and Machine Learning</option>
+            <option value="CS">Computer Science</option>
+            <option value="AIDS">Artificial Intelligence and Data science</option>
+            <option value="DS">Data Science</option>
+            <option value="Mechanical">Mechanical Engineering</option>
+            <option value="ENTC">Electronics and Telecommunication</option>
+            <option value="AI">Artificial Intelligence</option>
+            <option value="Civil Engineering">Civil Egineering</option>
+
+        </select>
+        <p>PRN</p>
+        <input type="number"
+        placeholder="Enter PRN"
+        required>
+        <p>Email Id</p>
+        <input type="email"
+        placeholder="Enter Email ID"
+        required id="email">        
+        <br>
+<p>Mobile Number</p>
+<input type="tel" placeholder="Enter Mobile Number" id="mobile">
+    <p>Select Year</p>
+     <label for="id1">
+    <input type="radio" value="FY" name="class" id="id1">First Year
+    </label>
+    <br>
+    <label for="id2">
+    <input type="radio" value="SY" name="class" id="id2">Second Year
+    </label>
+    <br>
+    <label for="id3">
+    <input type="radio" value="TY" name="class" id="id3">Third Year
+    </label>
+    <br>
+    <label for="id4">
+    <input type="radio" value="LY" name="class" id="id4">Fourth Year
+    </label>
+    <br><br>
+
+<P>From where you got to know about this club ?</p>
+
+<label>
+<input type="checkbox" value="youtube" name="source">Youtube
+</label>
+<br>
+<label>
+<input type="checkbox" value="instagram" name="source">Instagram
+</label>
+<br>
+<label>
+<input type="checkbox" value="Whatsapp" name="source">WhatsApp
+</label>
+<br>
+<label>
+<input type="checkbox" value="Friends" name="source">Friends
+</label>
+<br>
+<label>
+<input type="checkbox" value="other" name="source" >Other
+</label>
+<h3>Why do you want to join this club?</h3>
+
+<textarea rows="4" cols="40"
+placeholder="Tell us why you want to join"></textarea>
+<br>
+<br>
+<label>
+<input type="checkbox" required>
+I agree to the terms and conditions.
+</label>
+<br><br>
+
+<h3>Feedback</h3>
+<textarea
+id="feedback"
+rows="5"
+cols="40"
+placeholder="Give your feedback on our club...">
+</textarea><br><br>
+<button type="submit" id="btn">submit</button>
+<p id="error"></p>
+    </form>
+    </div>
+</main>
+<footer>
+    <p style="text-align:center;color:white">
+        © 2026 Registration Portal |Abhivridhi Club | VIT Pune
+    </p>
+</footer>
+<script>
+
+document.getElementById("btn")
+.onclick=function(){
+
+let name=
+document.querySelector("input[type='text']").value;
+
+let email=
+document.querySelector("input[type='email']").value;
+
+if(name==""){
+
+document.getElementById("error").innerHTML=
+"Please enter your name";
+
+return false;
+
+}
+
+localStorage.setItem("username",name);
+
+localStorage.setItem("email",email);
+
+alert("Registration Successful");
+
+}
+let mobile=
+document.getElementById("mobile").value;
+
+if(mobile.length!=10){
+
+error.innerHTML=
+"Enter valid mobile number";
+
+return false;
+
+}
+</script>
+</body>
+</html>
